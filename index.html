@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgive Me?</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #fdf2f8, #eff6ff);
+            color: #1f2937;
+        }
+
+        .card {
+            position: relative;
+            width: min(90vw, 420px);
+            padding: 32px 28px;
+            border-radius: 24px;
+            background: white;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.16);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            font-size: 1.9rem;
+        }
+
+        .buttons {
+            position: relative;
+            min-height: 56px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn.yes {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn.no {
+            position: absolute;
+            background: #ef4444;
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 24px 20px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Do you forgive me?</h1>
+        <div class="buttons">
+            <button class="btn yes" id="yesBtn">Yes</button>
+            <button class="btn no" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const card = document.querySelector('.card');
+
+        function moveNoButton() {
+            const cardRect = card.getBoundingClientRect();
+            const buttonRect = noBtn.getBoundingClientRect();
+            const maxX = Math.max(0, cardRect.width - buttonRect.width - 24);
+            const maxY = Math.max(0, cardRect.height - buttonRect.height - 24);
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        yesBtn.addEventListener('click', () => {
+            window.location.href = 'thanks.html';
+        });
+
+        noBtn.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            moveNoButton();
+        });
+
+        noBtn.addEventListener('mousedown', (event) => {
+            event.preventDefault();
+            moveNoButton();
+        });
+
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('pointerdown', (event) => {
+            event.preventDefault();
+            moveNoButton();
+        });
+
+        noBtn.addEventListener('touchstart', (event) => {
+            event.preventDefault();
+            moveNoButton();
+        }, { passive: false });
+
+        window.addEventListener('resize', moveNoButton);
+        window.addEventListener('load', moveNoButton);
+    </script>
+</body>
+</html>
